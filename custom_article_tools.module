@@ -4,3 +4,40 @@
  * @file
  * Primary module hooks for Custom article tools module.
  */
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Form\FormInterface;
+
+/**
+ * @param $form
+ * @param $form_state
+ * @param $form_id
+ *
+ * @return void
+ */
+function custom_article_tools_form_alter(array &$form, FormStateInterface &$form_state, $form_id) {
+  if ($form_id == 'node_article_form' || $form_id == 'node_article_edit_form') {
+    $node = $form_state->getFormObject()->getEntity();
+    $value = 0;
+    if(!$node->isNew()) {
+      $value = $node->get('field_promote_newsletter')->value;
+    }
+    $form['field_promote_newsletter'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Promote to newsletter'),
+      '#default_value' => $value,
+    ];
+    $form['actions']['submit']['#submit'][]  = 'custom_article_tools_node_form_submit';
+  }
+}
+
+/**
+ * @param array $form
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *
+ * @return void
+ */
+function custom_article_tools_node_form_submit(array &$form, FormStateInterface &$form_state) {
+  $node = $form_state->getFormObject()->getEntity();
+  $node->set('field_promote_newsletter', $form_state->getValue('field_promote_newsletter'));
+  $node->save();
+}
