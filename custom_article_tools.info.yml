@@ -1,0 +1,9 @@
+name: 'Custom article tools'
+type: module
+description: 'Provides custom functionality to extend functionality of node type article.'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:node
+  - drupal:views
+  - drupal:rest
