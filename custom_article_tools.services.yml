@@ -1,0 +1,4 @@
+services:
+  custom_article_tools.repository:
+    class: Drupal\custom_article_tools\Repository\ArticleRepository
+    arguments: [ '@entity_type.manager' ]

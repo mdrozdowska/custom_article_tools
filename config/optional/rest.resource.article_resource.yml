@@ -1,0 +1,18 @@
+uuid: f7bcadb8-b9f5-4c63-bd7e-ea3c78f6e3c5
+langcode: pl
+status: true
+dependencies:
+  module:
+    - custom_article_tools
+    - serialization
+    - user
+id: article_resource
+plugin_id: article_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
