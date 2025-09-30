@@ -2,3 +2,9 @@ services:
   custom_article_tools.repository:
     class: Drupal\custom_article_tools\Repository\ArticleRepository
     arguments: [ '@entity_type.manager' ]
+
+  custom_article_tools.subscriber:
+    class: Drupal\custom_article_tools\EventSubscriber\ArticleInsertSubscriber
+    arguments: ['@logger.factory']
+    tags:
+      - {name: event_subscriber}
